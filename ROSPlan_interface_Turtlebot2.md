@@ -7,8 +7,6 @@ RPLocaliser.cpp file retrieves waypoint parameters from "waypoint.txt file in ro
 
 ```sh
 wp_name [0, 0, 0.234] 
-```
-```sh 
 wp_name2 [5, 4, 0.234] 
 ```
  
