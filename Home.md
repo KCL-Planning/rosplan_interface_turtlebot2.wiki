@@ -38,12 +38,9 @@ When turtlebot_explore.bash file is launched, planning system will generate a va
 20.002: (goto_waypoint kenny wp0 wp1)  [10.000] 
 30.003: (goto_waypoint kenny wp1 wp2)  [10.000] 
 ``` 
-And, it can be observed that Planning System (PS) dispatches "localise
-***
-" action, and is received by rosplan_interface_localise, while robot is turning around to localise itself in the simulation:   
- 
+And, it can be observed that Planning System (PS) dispatches "_localise_" action, and is received by rosplan_interface_localise, while robot is turning around to localise itself in the simulation:   
+```sh  
 KCL: (PS) Dispatching action [0, localise, 10.037968, 10.000000] 
 KCL: (Localiser) action received 
- 
+``` 
 You can also observe that AMCL particle cloud gets tightened after localisation, because robot gets a better pose estimation after this action. 
-***
