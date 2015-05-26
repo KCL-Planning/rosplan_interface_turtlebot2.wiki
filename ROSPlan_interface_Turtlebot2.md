@@ -12,13 +12,14 @@ wp_name2 [5, 4, 0.234]
  
 This parameter file needs to be included in `interfaced_planning_system.launch` file by adding the following command: 
  
-`<param name="waypoint_file" value = "$(find rosplan_demos)/scripts/waypoints.txt" /> `
+```<param name="waypoint_file" value = "$(find rosplan_demos)/scripts/waypoints.txt" /> ```
  
 Make sure that this package node is included in the same launch file: 
  
+```sh
 <node name="rosplan_interface_localise" pkg="rosplan_interface_turtlebot" type="rplocaliser" respawn="false" output="screen"> 
-    </node> 
- 
+</node> 
+```
  
 It's desired to perform this action before visiting any waypoints. Therefore, the PDDL action below, called "_localise_", is added to the domain, and a propositional condition of _(localised ?v)_ is added to existing _goto_waypoint_ action. 
          
