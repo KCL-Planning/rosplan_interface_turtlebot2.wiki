@@ -5,8 +5,12 @@ This package makes the robot to rotate around quickly so that the laser scans (w
 
 RPLocaliser.cpp file retrieves waypoint parameters from "waypoint.txt file in rosplan_demos/scripts directory. Make sure you create this .txt file including two random waypoints, such as: 
 
-`wp_name [0, 0, 0.234] `
-`wp_name2 [5, 4, 0.234] `
+```sh
+wp_name [0, 0, 0.234] 
+```
+```sh 
+wp_name2 [5, 4, 0.234] 
+```
  
 This parameter file needs to be included in `interfaced_planning_system.launch` file by adding the following command: 
  
