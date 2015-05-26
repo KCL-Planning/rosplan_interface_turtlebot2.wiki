@@ -43,4 +43,9 @@ And, it can be observed that Planning System (PS) dispatches "_localise_" action
 KCL: (PS) Dispatching action [0, localise, 10.037968, 10.000000] 
 KCL: (Localiser) action received 
 ``` 
+
+***
+
 You can also observe that AMCL particle cloud gets tightened after localisation, because robot gets a better pose estimation after this action. 
+
+![wuegweh](http://cdn.makeagif.com/media/5-26-2015/iOlcPH.gif)
