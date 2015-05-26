@@ -23,21 +23,27 @@ Make sure that this package node is included in the same launch file:
  
 It's desired to perform this action before visiting any waypoints. Therefore, the PDDL action below, called "_localise_", is added to the domain, and a propositional condition of _(localised ?v)_ is added to existing _goto_waypoint_ action. 
          
-`(:durative-action localise `
-    `:parameters (?v - robot) `
-    `:duration ( = ?duration 10) `
-    `:effect (and (at end (localised ?v))))) `
+```sh
+ (:durative-action localise 
+  :parameters (?v - robot) 
+  :duration ( = ?duration 10) 
+  :effect (and (at end (localised ?v))))) 
+```
  
 When turtlebot_explore.bash file is launched, planning system will generate a valid plan (using POPF), like: 
- 
+
+```sh 
 0.000: (localise kenny)  [10.000] 
 10.001: (goto_waypoint kenny wp0 wp0)  [10.000] 
 20.002: (goto_waypoint kenny wp0 wp1)  [10.000] 
 30.003: (goto_waypoint kenny wp1 wp2)  [10.000] 
- 
-And, it can be observed that Planning System (PS) dispatches "localise" action, and is received by rosplan_interface_localise, while robot is turning around to localise itself in the simulation:   
+``` 
+And, it can be observed that Planning System (PS) dispatches "localise
+***
+" action, and is received by rosplan_interface_localise, while robot is turning around to localise itself in the simulation:   
  
 KCL: (PS) Dispatching action [0, localise, 10.037968, 10.000000] 
 KCL: (Localiser) action received 
  
 You can also observe that AMCL particle cloud gets tightened after localisation, because robot gets a better pose estimation after this action. 
+***
